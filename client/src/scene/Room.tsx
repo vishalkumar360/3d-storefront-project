@@ -4,6 +4,7 @@ import { useRef } from "react";
 import type * as THREE from "three";
 import { runtime } from "./runtime";
 import { brand } from "@shared/brand.config";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import type { Layout, Sign } from "./layout";
 import { meterBox, type RoomMaterials } from "./materials";
 
@@ -23,7 +24,7 @@ function WallSign({ sign, m }: { sign: Sign; m: RoomMaterials }) {
   return (
     <Text
       ref={ref}
-      font={sign.italic ? brand.theme.fonts.wallItalic : brand.theme.fonts.wall}
+      font={publicAssetUrl(sign.italic ? brand.theme.fonts.wallItalic : brand.theme.fonts.wall)}
       fontSize={sign.size}
       position={[sign.x, sign.y, 0.014]}
       anchorX="center"
