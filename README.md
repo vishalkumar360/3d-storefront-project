@@ -1,5 +1,7 @@
 # Loose Thread Vintage · 3D Showroom Rack
 
+**[Open the live storefront](https://vishalkumar360.github.io/3d-storefront-project/)**
+
 A website template for a one-of-one vintage clothing shop. The home page is a calm 3D showroom with four walls (jackets on a brass rail, knits in oak cubbies, hats and bags on a pegboard, boots on a slanted shelf). Customers drag the rail, bring a piece forward, add it to the bag and check out for shipping or local pickup. Each order has a private status page, and the owner runs orders and stock at `/admin`.
 
 **To make it your shop, read [CUSTOMIZE.md](./CUSTOMIZE.md).** Most changes happen in `shared/brand.config.ts`.
