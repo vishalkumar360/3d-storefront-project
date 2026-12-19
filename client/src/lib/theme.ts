@@ -1,4 +1,5 @@
 import { brand } from "@shared/brand.config";
+import { publicAssetUrl } from "@/lib/publicAsset";
 
 /** Writes the brand colours and fonts from shared/brand.config.ts into CSS variables. */
 export function applyTheme() {
@@ -15,6 +16,7 @@ export function applyTheme() {
     "--ink-soft": c.inkSoft,
     "--rust": c.rust,
     "--kraft": c.kraft,
+    "--kraft-texture": `url("${publicAssetUrl("/scene/textures/kraft.webp")}")`,
     "--floor": c.floor,
     "--font-display-family": `"${brand.theme.fonts.display}", Georgia, serif`,
     "--font-ui-family": `"${brand.theme.fonts.ui}", system-ui, sans-serif`,

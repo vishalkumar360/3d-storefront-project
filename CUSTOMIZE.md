@@ -89,13 +89,17 @@ For local development only, the shop runs at `http://localhost:4000` and the own
 
 The dashboard has two tabs. **Orders**: filter by status, one tap moves an order to the next step (packed → shipped / ready → picked up), a tracking number field (shipping marks the pieces sold), contact buttons, the customer's page and cancel (pieces go back on the wall). **Pieces**: grouped by wall, Available / Reserved / Sold in one tap, and an editor for photo, wall, name, era, tag size, price, measurements and condition. Every new order sends a Manus owner notification.
 
-## 9. Optional integrations (ask Manus)
+## 9. Free public preview
+
+The GitHub Pages workflow publishes a browse-only preview at `https://vishalkumar360.github.io/3d-storefront-project/` whenever `main` changes. It uses the sample catalog and disables the bag/checkout when the live API is unavailable. GitHub Pages is static hosting: orders, customer status links, Admin sign-in and database-backed inventory require a separately hosted server and database.
+
+## 10. Optional integrations (ask Manus)
 
 - **Online payment:** "Add Stripe checkout to the order step and mark orders paid." Today checkout saves the order and the shop sends a Venmo / Zelle request or takes payment at pickup.
 - **Email or SMS updates:** "Email the customer their status link when an order is placed and when it ships." Today the customer keeps the private link and can copy it.
 - **Custom domain:** "Connect my domain shop.example.com to this site."
 
-## 10. File map
+## 11. File map
 
 ```
 shared/brand.config.ts        brand, business info, walls, starting stock, theme, SEO, effect switches

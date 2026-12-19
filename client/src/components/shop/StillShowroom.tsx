@@ -1,6 +1,7 @@
 import { usePhone } from "@/hooks/usePhone";
 import { sceneImage, type CatalogPiece } from "@/lib/catalog";
 import { money } from "@/lib/format";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import { cn } from "@/lib/utils";
 import { railCommands, useShowroom } from "@/scene/store";
 import { brand, type WallConfig, type WallId } from "@shared/brand.config";
@@ -15,7 +16,7 @@ type Props = {
 
 const plaster: CSSProperties = {
   backgroundColor: "var(--plaster)",
-  backgroundImage: `url(${brand.scene.textures.plaster})`,
+  backgroundImage: `url(${publicAssetUrl(brand.scene.textures.plaster)})`,
   backgroundSize: "720px",
   backgroundBlendMode: "multiply",
 };

@@ -211,7 +211,7 @@
   /* Kraft hang tag. */
   .kraft {
     background-color: var(--kraft);
-    background-image: url("/scene/textures/kraft.webp");
+    background-image: var(--kraft-texture);
     background-size: 256px;
     background-blend-mode: multiply;
     color: var(--ink);
@@ -219,7 +219,7 @@
   /* Lighter kraft for the order summary tag on the calm pages. */
   .kraft-soft {
     background-color: color-mix(in srgb, var(--kraft) 52%, var(--paper));
-    background-image: linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.32)), url("/scene/textures/kraft.webp");
+    background-image: linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.32)), var(--kraft-texture);
     background-size: auto, 256px;
     background-blend-mode: normal, multiply;
     color: var(--ink);

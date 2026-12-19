@@ -1,4 +1,5 @@
 import { useBag } from "@/lib/bag";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import { cn } from "@/lib/utils";
 import { brand } from "@shared/brand.config";
 import { ShoppingBag } from "lucide-react";
@@ -36,7 +37,7 @@ export function TopBar({ onVisit, markOnly, showBag = true }: { onVisit: () => v
     <header data-ui className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 md:p-5">
       <Link href="/" className="pointer-events-auto flex h-14 items-center rounded-full px-2" aria-label={brand.name}>
         <img
-          src={markOnly ? brand.logo.mark : brand.logo.wordmark}
+          src={publicAssetUrl(markOnly ? brand.logo.mark : brand.logo.wordmark)}
           alt={brand.name}
           className={cn("transition-all duration-500", markOnly ? "h-12 w-12" : "h-8 w-auto md:h-9")}
           draggable={false}

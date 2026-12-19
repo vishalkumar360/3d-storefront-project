@@ -2,6 +2,7 @@ import { usePhone } from "@/hooks/usePhone";
 import { useBag } from "@/lib/bag";
 import type { CatalogPiece } from "@/lib/catalog";
 import { inchesNumber, money } from "@/lib/format";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import { cn } from "@/lib/utils";
 import { brand } from "@shared/brand.config";
 import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -135,7 +136,7 @@ export function PieceDetail({ piece, onClose, onStep, showImage, readOnly = fals
     >
       <img
         key={imgKey}
-        src={p.imageUrl}
+        src={publicAssetUrl(p.imageUrl)}
         alt={p.title}
         className="max-h-full max-w-[86%] animate-in fade-in zoom-in-95 object-contain drop-shadow-[0_24px_30px_rgba(30,29,27,0.28)] duration-500"
       />

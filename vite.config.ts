@@ -13,6 +13,8 @@ import { brand } from "./shared/brand.config";
 // =============================================================================
 
 const PROJECT_ROOT = import.meta.dirname;
+const BASE_PATH = process.env.GITHUB_PAGES === "true" ? "/3d-storefront-project/" : "/";
+const publicAssetUrl = (url: string) => `${BASE_PATH}${url.replace(/^\/+/, "")}`;
 const LOG_DIR = path.join(PROJECT_ROOT, ".manus-logs");
 const MAX_LOG_SIZE_BYTES = 1 * 1024 * 1024; // 1MB per log file
 const TRIM_TARGET_BYTES = Math.floor(MAX_LOG_SIZE_BYTES * 0.6); // Trim to 60% to avoid constant re-trimming
@@ -182,19 +184,19 @@ function vitePluginBrandHead(): Plugin {
         `<meta property="og:title" content="${esc(b.seo.title)}" />`,
         `<meta property="og:description" content="${esc(b.seo.description)}" />`,
         `<meta property="og:type" content="website" />`,
-        `<meta property="og:image" content="${b.scene.poster.desktop}" />`,
+        `<meta property="og:image" content="${publicAssetUrl(b.scene.poster.desktop)}" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="theme-color" content="${b.theme.colors.plaster}" />`,
-        `<link rel="icon" type="image/svg+xml" href="${b.logo.favicon}" />`,
-        `<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />`,
+        `<link rel="icon" type="image/svg+xml" href="${publicAssetUrl(b.logo.favicon)}" />`,
+        `<link rel="apple-touch-icon" href="${publicAssetUrl("/brand/apple-touch-icon.png")}" />`,
         `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
         `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
         `<link rel="stylesheet" href="${b.theme.fonts.googleFontsHref}" />`,
-        `<link rel="preload" as="image" href="${b.scene.poster.desktop}" media="(min-width: 768px)" />`,
-        `<link rel="preload" as="image" href="${b.scene.poster.mobile}" media="(max-width: 767px)" />`,
+        `<link rel="preload" as="image" href="${publicAssetUrl(b.scene.poster.desktop)}" media="(min-width: 768px)" />`,
+        `<link rel="preload" as="image" href="${publicAssetUrl(b.scene.poster.mobile)}" media="(max-width: 767px)" />`,
       ].join("\n    ");
       const c = b.theme.colors;
-      const noscript = `<noscript><style>.ns{position:fixed;inset:0;background:${c.plaster};font-family:Georgia,serif;color:${c.ink}}.ns img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ns div{position:absolute;left:24px;right:24px;bottom:24px;background:${c.paper};padding:20px 24px;border-radius:20px;font-size:18px;line-height:1.6}.ns a{color:${c.ink}}</style><div class="ns"><picture><source media="(max-width: 767px)" srcset="${b.scene.poster.mobile}"><img src="${b.scene.poster.desktop}" alt="${esc(b.name)} showroom"></picture><div><strong>${esc(b.name)}</strong> · ${esc(b.heroHeadline)}<br>${esc(b.shop.street)}, ${esc(b.shop.city)}, ${b.shop.state} ${b.shop.zip} · <a href="tel:${b.contact.phoneE164}">${esc(b.contact.phoneDisplay)}</a> · <a href="mailto:${b.contact.email}">${esc(b.contact.email)}</a> · <a href="https://wa.me/${b.contact.whatsapp}">WhatsApp</a></div></div></noscript>`;
+      const noscript = `<noscript><style>.ns{position:fixed;inset:0;background:${c.plaster};font-family:Georgia,serif;color:${c.ink}}.ns img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ns div{position:absolute;left:24px;right:24px;bottom:24px;background:${c.paper};padding:20px 24px;border-radius:20px;font-size:18px;line-height:1.6}.ns a{color:${c.ink}}</style><div class="ns"><picture><source media="(max-width: 767px)" srcset="${publicAssetUrl(b.scene.poster.mobile)}"><img src="${publicAssetUrl(b.scene.poster.desktop)}" alt="${esc(b.name)} showroom"></picture><div><strong>${esc(b.name)}</strong> · ${esc(b.heroHeadline)}<br>${esc(b.shop.street)}, ${esc(b.shop.city)}, ${b.shop.state} ${b.shop.zip} · <a href="tel:${b.contact.phoneE164}">${esc(b.contact.phoneDisplay)}</a> · <a href="mailto:${b.contact.email}">${esc(b.contact.email)}</a> · <a href="https://wa.me/${b.contact.whatsapp}">WhatsApp</a></div></div></noscript>`;
       return html.replace("<!--brand-head-->", head).replace("<!--brand-noscript-->", noscript);
     },
   };
@@ -203,6 +205,7 @@ function vitePluginBrandHead(): Plugin {
 const plugins = [vitePluginBrandHead(), vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
+  base: BASE_PATH,
   plugins,
   resolve: {
     alias: {

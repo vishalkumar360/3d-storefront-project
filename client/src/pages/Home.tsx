@@ -9,6 +9,7 @@ import { useBag } from "@/lib/bag";
 import { useCatalog } from "@/lib/catalog";
 import { stillReason } from "@/lib/effect";
 import { money } from "@/lib/format";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import { railCommands, showroom, useShowroom } from "@/scene/store";
 import { brand, type WallId } from "@shared/brand.config";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
@@ -109,8 +110,8 @@ export default function Home() {
     <main className="fixed inset-0 overflow-hidden bg-plaster text-ink">
       {!still && (
         <picture className="pointer-events-none absolute inset-0">
-          <source media="(max-width: 767px)" srcSet={brand.scene.poster.mobile} />
-          <img src={brand.scene.poster.desktop} alt="" className="h-full w-full object-cover" fetchPriority="high" />
+          <source media="(max-width: 767px)" srcSet={publicAssetUrl(brand.scene.poster.mobile)} />
+          <img src={publicAssetUrl(brand.scene.poster.desktop)} alt="" className="h-full w-full object-cover" fetchPriority="high" />
         </picture>
       )}
 

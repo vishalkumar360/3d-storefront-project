@@ -1,4 +1,5 @@
 import { brand } from "@shared/brand.config";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import { use, useMemo } from "react";
 import * as THREE from "three";
 import { loadTiled } from "./textures";
@@ -11,11 +12,11 @@ let texPromise: Promise<Record<"plaster" | "oak" | "floor" | "pegboard" | "kraft
 export function roomTextures() {
   if (!texPromise) {
     texPromise = Promise.all([
-      loadTiled(t.plaster, { srgb: true }),
-      loadTiled(t.oak, { srgb: true }),
-      loadTiled(t.floor, { srgb: true }),
-      loadTiled(t.pegboard, { srgb: true }),
-      loadTiled(t.kraft, { srgb: true }),
+      loadTiled(publicAssetUrl(t.plaster), { srgb: true }),
+      loadTiled(publicAssetUrl(t.oak), { srgb: true }),
+      loadTiled(publicAssetUrl(t.floor), { srgb: true }),
+      loadTiled(publicAssetUrl(t.pegboard), { srgb: true }),
+      loadTiled(publicAssetUrl(t.kraft), { srgb: true }),
     ]).then(([plaster, oak, floor, pegboard, kraft]) => ({ plaster, oak, floor, pegboard, kraft }));
   }
   return texPromise;

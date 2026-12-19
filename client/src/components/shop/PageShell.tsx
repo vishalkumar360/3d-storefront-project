@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { brand } from "@shared/brand.config";
+import { publicAssetUrl } from "@/lib/publicAsset";
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 
@@ -24,7 +25,7 @@ export function PageShell({
         )}
       >
         <Link href="/" className="flex h-14 items-center rounded-full pr-2" aria-label={`${brand.name}, back to the showroom`}>
-          <img src={brand.logo.wordmark} alt={brand.name} className="h-8 w-auto md:h-9" draggable={false} />
+          <img src={publicAssetUrl(brand.logo.wordmark)} alt={brand.name} className="h-8 w-auto md:h-9" draggable={false} />
         </Link>
         {right}
       </header>
